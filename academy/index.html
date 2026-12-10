@@ -167,7 +167,7 @@ footer{background:var(--indigo);color:#9aa1c9;padding-block:1.8rem;font-size:.78
         <div><b>٤٨ ساعة</b><span>مراجعة مشاريع</span></div>
       </div>
     </div>
-    <div class="hero-card rv">
+    <div class="hero-card">
       <div class="top"><span>مسارك الحالي</span><span>٦٨٪</span></div>
       <h3>أساسيات تطوير الويب</h3>
       <ul>
@@ -270,7 +270,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 if('IntersectionObserver' in window){
   document.querySelectorAll('.rv').forEach((el,i)=>{
     el.style.transitionDelay=(i%3*60)+'ms';
-    if(el.getBoundingClientRect().top < window.innerHeight*0.95){el.classList.add('in')}else{io.observe(el)}
+    if(el.getBoundingClientRect().top < window.innerHeight*1.6){el.classList.add('in')}else{io.observe(el)}
   });
 }else{document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))}
 </script>

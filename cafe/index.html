@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِزاج — محمصة قهوة مختصة</title>
+<meta name="description" content="مِزاج: محمصة قهوة مختصة في المعادي. تحميص أسبوعي، حلويات بيتية، ومساحة هادية تشتغل فيها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1410; --ink-soft:#5c4f45; --cream:#f6f0e6; --cream-2:#efe6d7;
+  --brass:#a9791f; --line:rgba(26,20,16,.14); --white:#fffdf9;
+  --ff-d:"Aref Ruqaa",serif; --ff-b:"Tajawal",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,6rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--ff-b);font-weight:400;
+  font-size:clamp(1rem,.97rem + .25vw,1.075rem);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;font-weight:700;color:var(--brass);text-transform:uppercase}
+h1,h2,h3{font-family:var(--ff-d);font-weight:700;line-height:1.25;margin:0;letter-spacing:0}
+h2{font-size:clamp(1.9rem,1.2rem + 3.2vw,3.4rem)}
+p{margin:0}
+.lead{font-size:clamp(1.05rem,1rem + .5vw,1.25rem);color:var(--ink-soft);font-weight:300;max-width:46ch}
+
+/* header */
+header{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding-block:.9rem}
+header.scrolled{background:rgba(246,240,230,.86);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line);padding-block:.55rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:var(--ff-d);font-size:1.45rem;letter-spacing:.02em}
+.brand span{color:var(--brass)}
+.nav ul{display:none;gap:2rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav a{position:relative;padding-block:.25rem}
+.nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:1px;width:0;background:var(--brass);transition:width .35s ease}
+.nav a:hover::after{width:100%}
+.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer}
+.burger span{display:block;width:17px;height:1.5px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;inset-inline:0;height:1.5px;background:var(--ink)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.drawer{position:fixed;inset:0;background:var(--cream);z-index:60;display:grid;place-content:center;gap:1.6rem;
+  text-align:center;font-family:var(--ff-d);font-size:1.7rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer button{position:absolute;top:1.2rem;inset-inline-end:1.2rem;background:none;border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding-block:6rem 3rem;color:var(--white);isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.95)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(12,8,6,.72) 0%,rgba(12,8,6,.28) 38%,rgba(12,8,6,.82) 100%)}
+.hero .inner{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.hero .eyebrow{color:#e2c27c;display:block;margin-bottom:1.1rem;animation:up .9s .1s both}
+.hero h1{font-size:clamp(3.2rem,2rem + 9vw,7.5rem);line-height:1;letter-spacing:-.01em;animation:up 1s .2s both}
+.hero h1 em{font-style:normal;color:#e2c27c}
+.hero p{margin-top:1.1rem;font-size:clamp(1rem,.95rem + .6vw,1.3rem);font-weight:300;color:#f0e7db;max-width:34ch;animation:up 1s .35s both}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;animation:up 1s .5s both}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.6rem;border-radius:999px;font-size:.95rem;font-weight:500;
+  border:1px solid transparent;transition:transform .3s,background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brass);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.hero-foot{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.22);
+  font-size:.82rem;letter-spacing:.06em;color:#e8ded1;animation:up 1s .65s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding-block:clamp(3.5rem,7vw,6.5rem)}
+.head{display:grid;gap:1rem;margin-bottom:clamp(2rem,4vw,3.2rem)}
+.head .rule{width:64px;height:1px;background:var(--brass)}
+
+/* menu */
+.menu{background:var(--white)}
+.menu-grid{display:grid;gap:0 3.5rem}
+.item{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.6rem;padding-block:1.15rem;border-bottom:1px solid var(--line)}
+.item h3{font-family:var(--ff-b);font-weight:700;font-size:1.05rem}
+.item .ar{font-family:var(--ff-b);font-size:.85rem;color:var(--ink-soft);font-weight:300;margin-top:.15rem}
+.item .price{font-family:var(--ff-d);font-size:1.15rem;color:var(--brass);white-space:nowrap}
+.menu-note{margin-top:1.6rem;font-size:.85rem;color:var(--ink-soft)}
+
+/* story */
+.story{display:grid;gap:2.5rem}
+.story .figure{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/3}
+.story .figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s ease}
+.story .figure:hover img{transform:scale(1.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.stat b{display:block;font-family:var(--ff-d);font-size:1.9rem;color:var(--ink)}
+.stat span{font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em}
+
+/* visit */
+.visit{background:var(--ink);color:var(--cream)}
+.visit h2,.visit .brand{color:var(--cream)}
+.visit .eyebrow{color:#e2c27c}
+.visit-grid{display:grid;gap:2.5rem}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding-block:.85rem;border-bottom:1px solid rgba(246,240,230,.16);font-size:.95rem}
+.hours li span:last-child{color:#e2c27c}
+.card{background:rgba(246,240,230,.06);border:1px solid rgba(246,240,230,.14);padding:1.6rem;border-radius:3px}
+.card h3{font-size:1.25rem;margin-bottom:.6rem}
+.card p{font-size:.92rem;color:rgba(246,240,230,.75);font-weight:300}
+
+footer{background:var(--ink);color:rgba(246,240,230,.6);padding-block:2rem;font-size:.8rem;border-top:1px solid rgba(246,240,230,.14)}
+.foot{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;align-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .story{grid-template-columns:1.05fr .95fr;align-items:center;gap:4rem}
+  .visit-grid{grid-template-columns:1.1fr .9fr;gap:4rem}
+}
+@media(min-width:900px){
+  .nav ul{display:flex}
+  .burger{display:none}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top">مِزاج<span>.</span></a>
+    <ul>
+      <li><a href="#menu">المنيو</a></li>
+      <li><a href="#story">حكايتنا</a></li>
+      <li><a href="#visit">زيارتك</a></li>
+      <li><a href="#visit">تواصل</a></li>
+    </ul>
+    <button class="burger" id="open" aria-label="القائمة"><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <button id="close" aria-label="إغلاق">✕</button>
+  <a href="#menu">المنيو</a>
+  <a href="#story">حكايتنا</a>
+  <a href="#visit">زيارتك</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <img src="../assets/img/cafe-hero.jpg" alt="بار القهوة في مِزاج وقت الغروب">
+    <div class="inner">
+      <span class="eyebrow">محمصة مختصة · المعادي · من ٢٠١٩</span>
+      <h1>قهوة <em>بتتحمّص</em><br>على مزاجك</h1>
+      <p>بنختار الحبة، نحمّصها كل أسبوع، ونحطها في فنجانك بعد أقل من سبعة أيام من التحميص.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu">شوف المنيو</a>
+        <a class="btn btn-ghost" href="#visit">احجز طاولة</a>
+      </div>
+      <div class="hero-foot">
+        <span>مفتوح كل يوم ٨ ص – ١٢ م</span>
+        <span>تحميص أسبوعي</span>
+        <span>حلويات بيتية</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">المنيو</span>
+        <h2>اللي بنقدّمه</h2>
+        <div class="rule"></div>
+        <p class="lead">أسعار واضحة، حبوب معروفة المصدر، ولبن طازة كل صباح.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="item rv"><div><h3>إسبريسو</h3><div class="ar">حبة تحميص وسط · ٣٠ مل</div></div><div class="price">٤٥ ج</div></div>
+        <div class="item rv"><div><h3>فلات وايت</h3><div class="ar">دبل شوت · لبن مبخّر</div></div><div class="price">٦٥ ج</div></div>
+        <div class="item rv"><div><h3>V60</h3><div class="ar">تحميص فاتح · إثيوبيا أو كولومبيا</div></div><div class="price">٨٥ ج</div></div>
+        <div class="item rv"><div><h3>كولد برو</h3><div class="ar">تنقيط بارد ١٨ ساعة</div></div><div class="price">٧٥ ج</div></div>
+        <div class="item rv"><div><h3>كورتادو</h3><div class="ar">إسبريسو · لبن متساوي</div></div><div class="price">٥٥ ج</div></div>
+        <div class="item rv"><div><h3>شاي كرك</h3><div class="ar">حليب · هيل · زعفران</div></div><div class="price">٤٠ ج</div></div>
+        <div class="item rv"><div><h3>كرواسون لوز</h3><div class="ar">مخبوز كل صباح</div></div><div class="price">٥٥ ج</div></div>
+        <div class="item rv"><div><h3>تشيز كيك باسكن</h3><div class="ar">قطعة · بسكوت محمّص</div></div><div class="price">٧٠ ج</div></div>
+      </div>
+      <p class="menu-note">* بنبيع الحبوب بالكيلو — التحميص الحالي: إثيوبيا جوجي، نوتات ياسمين وخوخ.</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="figure rv"><img src="../assets/img/cafe-hero.jpg" alt="تفاصيل البار والتحميص"></div>
+      <div class="rv">
+        <span class="eyebrow">حكايتنا</span>
+        <h2>بدأنا بمحمصة صغيرة<br>وفنجانين</h2>
+        <p class="lead" style="margin-top:1rem">في ٢٠١٩ جبنا أول محمصة ١ كجم وحطّيناها على رفّ. النهارده بنحمّص لبيوت وشركات، وبنعلّم اللي عايز يفهم قهوته بدل ما يشربها وخلاص.</p>
+        <div class="stats">
+          <div class="stat"><b>٧</b><span>أيام من التحميص للفنجان</span></div>
+          <div class="stat"><b>٤</b><span>مصادر بن موثّقة</span></div>
+          <div class="stat"><b>٦</b><span>سنين على نفس الطعم</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">زيارتك</span>
+        <h2>تعالى اقعد شوية</h2>
+        <div class="rule" style="background:#e2c27c"></div>
+      </div>
+      <div class="visit-grid">
+        <div class="rv">
+          <ul class="hours">
+            <li><span>السبت – الخميس</span><span>٨:٠٠ ص – ١٢:٠٠ م</span></li>
+            <li><span>الجمعة</span><span>١٠:٠٠ ص – ١:٠٠ ص</span></li>
+            <li><span>آخر طلب</span><span>قبل الغلق بـ ٣٠ دقيقة</span></li>
+          </ul>
+          <p style="margin-top:1.6rem;color:rgba(246,240,230,.72);font-weight:300">
+            شارع ٩، المعادي — الدور الأرضي، جنب حديقة الأطفال.<br>واي فاي وشواحن ومساحة شغل هادية من ١٠ ص لـ ٤ م.
+          </p>
+        </div>
+        <div class="card rv">
+          <h3>حابب تحجز طاولة؟</h3>
+          <p>ابعتلنا على واتساب بالعدد والوقت، وبنأكدلك في دقايق. للمجموعات فوق ٦ أفراد بنجهز طاولة بعيدة شوية عن البار.</p>
+          <a class="btn btn-primary" href="#top" style="margin-top:1.2rem">احجز على واتساب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y">2026</span> مِزاج — محمصة قهوة مختصة</span>
+    <span>نموذج تصميم تجريبي · Mohamed Elbanaa</span>
+  </div>
+</footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+const d=document.getElementById('drawer');
+document.getElementById('open').onclick=()=>d.classList.add('open');
+document.getElementById('close').onclick=()=>d.classList.remove('open');
+d.querySelectorAll('a').forEach(a=>a.onclick=()=>d.classList.remove('open'));
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

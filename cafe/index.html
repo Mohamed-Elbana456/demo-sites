@@ -29,7 +29,11 @@ p{margin:0}
 .lead{font-size:clamp(1.05rem,1rem + .5vw,1.25rem);color:var(--ink-soft);font-weight:300;max-width:46ch}
 
 /* header */
-header{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding-block:.9rem}
+header{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s,color .4s;padding-block:.9rem;color:#fff}
+header.scrolled{color:var(--ink)}
+header:not(.scrolled) .burger{border-color:rgba(255,255,255,.4)}
+header:not(.scrolled) .burger span,header:not(.scrolled) .burger span::before,header:not(.scrolled) .burger span::after{background:#fff}
+header:not(.scrolled) .brand span{color:#e2c27c}
 header.scrolled{background:rgba(246,240,230,.86);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line);padding-block:.55rem}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{font-family:var(--ff-d);font-size:1.45rem;letter-spacing:.02em}

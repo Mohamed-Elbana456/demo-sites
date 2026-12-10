@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رَفّ — ملابس بمقاسات صح</title>
+<meta name="description" content="رَفّ: قطع أساسية بمقاسات حقيقية وخامات مكتوبة. شحن لكل المحافظات واستبدال ١٤ يوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf8f5; --ink:#111111; --clay:#a75a3f; --sand:#e9e2d8; --grey:#8a8378;
+  --fd:"Cairo",system-ui; --fb:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --pad:clamp(1.1rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-weight:400;line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,1.2rem + 3.2vw,3.2rem)}
+p{margin:0}
+.tag{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);font-weight:600}
+
+/* header */
+header{position:fixed;inset-inline:0;top:0;z-index:40;padding-block:1rem;transition:background .3s,border-color .3s,padding .3s;border-bottom:1px solid transparent}
+header.on{background:rgba(250,248,245,.92);backdrop-filter:blur(12px);border-bottom-color:var(--sand);padding-block:.65rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--fd);font-weight:900;font-size:1.5rem;letter-spacing:-.04em}
+.nav nav{display:none;gap:2rem;font-size:.86rem;font-weight:500}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;inset-inline:0;bottom:-5px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+.nav nav a:hover::after{transform:scaleX(1)}
+.icons{display:flex;align-items:center;gap:.6rem}
+.cart{display:flex;align-items:center;gap:.4rem;border:1px solid var(--ink);padding:.45rem .8rem;font-size:.78rem;font-weight:600;background:transparent;cursor:pointer;font-family:var(--fb)}
+.cart b{background:var(--ink);color:var(--paper);border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:.68rem}
+.burger{width:42px;height:42px;border:1px solid var(--sand);background:transparent;display:grid;place-items:center;cursor:pointer}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:60;display:grid;place-content:center;gap:1.2rem;text-align:center;
+  font-family:var(--fd);font-weight:900;font-size:1.7rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet button{position:absolute;top:1rem;inset-inline-end:1rem;border:1px solid var(--sand);background:none;width:42px;height:42px;cursor:pointer}
+
+/* hero */
+.hero{padding-block:6.5rem 0}
+.hero-top{display:grid;gap:1.4rem}
+.hero h1{font-size:clamp(2.9rem,1.9rem + 8vw,7rem);line-height:.98;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.8rem;color:var(--grey);border-top:1px solid var(--sand);padding-top:1rem;margin-top:.4rem}
+.hero-media{margin-top:1.6rem;position:relative}
+.hero-media img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.badge{position:absolute;bottom:0;inset-inline-start:0;background:var(--paper);padding:.9rem 1.2rem;max-width:64%}
+.badge b{display:block;font-family:var(--fd);font-weight:900;font-size:.95rem}
+.badge span{font-size:.76rem;color:var(--grey)}
+
+section{padding-block:clamp(2.6rem,6vw,4.5rem)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.sh p{color:var(--grey);font-size:.9rem;max-width:40ch}
+
+/* products */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem}
+.p{position:relative}
+.p .ph{overflow:hidden;background:var(--sand);aspect-ratio:3/4}
+.p img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.p:hover img{transform:scale(1.05)}
+.p .new{position:absolute;top:.6rem;inset-inline-start:.6rem;background:var(--ink);color:var(--paper);font-size:.6rem;letter-spacing:.14em;padding:.25rem .5rem}
+.p .info{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;margin-top:.7rem}
+.p h3{font-family:var(--fb);font-weight:600;font-size:.88rem;letter-spacing:0}
+.p .price{font-weight:600;font-size:.85rem;white-space:nowrap}
+.p small{display:block;color:var(--grey);font-size:.74rem;margin-top:.15rem}
+.p button{margin-top:.5rem;width:100%;background:transparent;border:1px solid var(--sand);padding:.5rem;font-family:var(--fb);font-size:.76rem;cursor:pointer;transition:.25s}
+.p button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* editorial */
+.split{display:grid;gap:1.6rem;align-items:center}
+.split .txt p{color:#4a453e;font-size:.95rem;margin-top:.9rem}
+.split ul{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.5rem;font-size:.88rem}
+.split li{display:flex;gap:.6rem;align-items:baseline}
+.split li::before{content:"";width:14px;height:1px;background:var(--clay);flex:none;transform:translateY(-4px)}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* size table */
+.sizes{background:var(--ink);color:var(--paper);padding-block:clamp(2.4rem,5vw,3.6rem)}
+.sizes h2{color:var(--paper)}
+.sizes .sh p{color:#b3aa9d}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:1rem}
+th,td{padding:.7rem .4rem;text-align:center;border-bottom:1px solid rgba(250,248,245,.16)}
+th{font-size:.68rem;letter-spacing:.12em;color:#b3aa9d;font-weight:600}
+td:first-child,th:first-child{text-align:start}
+.scroll{overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+
+/* newsletter */
+.news{display:grid;gap:1rem;border:1px solid var(--sand);padding:clamp(1.3rem,4vw,2.4rem)}
+.news form{display:flex;flex-wrap:wrap;gap:.6rem}
+.news input{flex:1 1 200px;background:transparent;border:1px solid var(--sand);padding:.85rem 1rem;font-family:var(--fb);font-size:.88rem}
+.news input:focus{outline:2px solid var(--ink);outline-offset:0}
+.news button{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.85rem 1.4rem;font-family:var(--fb);font-weight:600;font-size:.85rem;cursor:pointer}
+.news small{color:var(--grey);font-size:.74rem}
+.sent{display:none;color:var(--clay);font-size:.82rem}
+.sent.on{display:block}
+
+footer{border-top:1px solid var(--sand);padding-block:1.8rem;font-size:.78rem;color:var(--grey)}
+.foot{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;align-items:center}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:700px){
+  .products{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr;gap:3rem}
+}
+@media(min-width:960px){
+  .nav nav{display:flex}
+  .burger{display:none}
+  .hero-top{grid-template-columns:1.4fr .6fr;align-items:end;gap:3rem}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">رَفّ</a>
+    <nav><a href="#shop">المتجر</a><a href="#story">الخامات</a><a href="#sizes">المقاسات</a><a href="#news">نشرة</a></nav>
+    <div class="icons">
+      <button class="cart" id="cart">السلة <b id="cn">0</b></button>
+      <button class="burger" id="op" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sh"><button id="cl" aria-label="إغلاق">✕</button><a href="#shop">المتجر</a><a href="#story">الخامات</a><a href="#sizes">المقاسات</a><a href="#news">نشرة</a></div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="tag">مجموعة الشتاء</span>
+        <h1>هدوم<br><em>بتقعد</em> سنين</h1>
+      </div>
+      <div>
+        <p style="color:#4a453e;font-size:.95rem">قطع أساسية بمقاسات مكتوبة بالسنتيمتر، وخامات بنقولك مصدرها. مفيش مقاسات "ممكن تناسبك" — في جدول.</p>
+        <div class="meta"><span>قطن مصري</span><span>صوف ميرينو</span><span>استبدال ١٤ يوم</span></div>
+      </div>
+    </div>
+    <div class="hero-media rv">
+      <img src="../assets/img/fashion-hero.jpg" alt="قطع ملابس معلقة على حامل نحاسي">
+      <div class="badge"><b>٩ قطع</b><span>المجموعة الأساسية — كل قطعة بثلاث مقاسات على الأقل</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sh rv"><h2>المتجر</h2><p>الأسعار نهائية وشاملة الشحن للقاهرة والجيزة.</p></div>
+    <div class="products">
+      <article class="p rv">
+        <div class="ph"><img src="../assets/img/prod-fashion-1.jpg" alt="قميص كتان بيج مطوي"></div>
+        <span class="new">جديد</span>
+        <div class="info"><h3>قميص كتان</h3><div class="price">٨٥٠ ج</div></div>
+        <small>كتان ١٠٠٪ · بيج</small>
+        <button class="add">أضف للسلة</button>
+      </article>
+      <article class="p rv">
+        <div class="ph"><img src="../assets/img/prod-fashion-2.jpg" alt="بالطو صوف فحمي"></div>
+        <div class="info"><h3>بالطو صوف</h3><div class="price">٢٤٠٠ ج</div></div>
+        <small>صوف ميرينو · فحمي</small>
+        <button class="add">أضف للسلة</button>
+      </article>
+      <article class="p rv">
+        <div class="ph"><img src="../assets/img/prod-fashion-3.jpg" alt="بلوفر تريكو طوبي"></div>
+        <div class="info"><h3>بلوفر تريكو</h3><div class="price">١٢٠٠ ج</div></div>
+        <small>صوف وقطن · طوبي</small>
+        <button class="add">أضف للسلة</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="story" style="background:#f2ede5">
+  <div class="wrap split">
+    <div class="txt rv">
+      <span class="tag">الخامات</span>
+      <h2>بنكتب كل حاجة<br>على التيكيت</h2>
+      <p>القطن من المحلة، الصوف من مصنع في تركيا بنتعامل معاه من ٤ سنين، والتطريز عند ورشة في شبرا. كل ده مكتوب على التيكيت جوه القطعة، مش على السوشيال.</p>
+      <ul>
+        <li>مقاسات بالسنتيمتر لكل قطعة</li>
+        <li>صور للقطعة على موديل ١٧٥ سم وموديل ١٦٢ سم</li>
+        <li>غسيل وكي مكتوب بالتفصيل</li>
+      </ul>
+    </div>
+    <div class="rv"><img src="../assets/img/prod-fashion-1.jpg" alt="تفاصيل الخامة والتطريز"></div>
+  </div>
+</section>
+
+<section class="sizes" id="sizes">
+  <div class="wrap">
+    <div class="sh rv"><h2>جدول المقاسات</h2><p>كل الأرقام بالسنتيمتر، والقياسات على الجسم مش على القطعة.</p></div>
+    <div class="scroll rv">
+      <table>
+        <thead><tr><th>المقاس</th><th>الصدر</th><th>الوسط</th><th>الأرداف</th><th>الطول المناسب</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>٨٦–٩٠</td><td>٧٢–٧٦</td><td>٩٠–٩٤</td><td>١٦٠–١٦٨</td></tr>
+          <tr><td>M</td><td>٩١–٩٦</td><td>٧٧–٨٢</td><td>٩٥–١٠٠</td><td>١٦٥–١٧٥</td></tr>
+          <tr><td>L</td><td>٩٧–١٠٣</td><td>٨٣–٨٩</td><td>١٠١–١٠٧</td><td>١٧٢–١٨٢</td></tr>
+          <tr><td>XL</td><td>١٠٤–١١١</td><td>٩٠–٩٧</td><td>١٠٨–١١٥</td><td>١٧٨–١٨٨</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="news rv">
+      <span class="tag">نشرة</span>
+      <h2 style="font-size:clamp(1.5rem,1.1rem + 2vw,2.1rem)">رسالة واحدة كل شهر</h2>
+      <p style="color:#4a453e;font-size:.92rem">بنقولك القطع الجديدة والمقاسات اللي نزلت، وبس. من غير عروض كل يوم.</p>
+      <form id="nf" novalidate>
+        <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد" required>
+        <button type="submit">اشترك</button>
+      </form>
+      <small>نموذج تجريبي في نسخة العرض — مش بيبعت بيانات حقيقية.</small>
+      <span class="sent" id="sent">تم الاشتراك. هتوصلك أول رسالة أول الشهر.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y">2026</span> رَفّ — القاهرة</span>
+    <span>شحن ٢–٤ أيام · استبدال ١٤ يوم</span>
+    <span>نموذج تصميم تجريبي · Mohamed Elbanaa</span>
+  </div>
+</footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('on',scrollY>30),{passive:true});
+const sh=document.getElementById('sh');
+document.getElementById('op').onclick=()=>sh.classList.add('on');
+document.getElementById('cl').onclick=()=>sh.classList.remove('on');
+sh.querySelectorAll('a').forEach(a=>a.onclick=()=>sh.classList.remove('on'));
+document.getElementById('y').textContent=new Date().getFullYear();
+let n=0;const cn=document.getElementById('cn');
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{n++;cn.textContent=n;b.textContent='تمت الإضافة';setTimeout(()=>b.textContent='أضف للسلة',1200)});
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').classList.add('on')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

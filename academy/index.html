@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتقان — أكاديمية أونلاين</title>
+<meta name="description" content="إتقان: مسارات تعليمية أونلاين بالعربي في البرمجة والتصميم والتسويق، مع متابعة وتسليم مشاريع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#171a3a; --indigo-2:#20244d; --blue:#3b5bff; --blue-soft:#eaeeff; --yellow:#ffc53d;
+  --paper:#f6f7fc; --ink:#1b1d33; --muted:#6b6f88; --line:#e3e6f2;
+  --fd:"Rubik",system-ui; --fb:"Cairo",system-ui,sans-serif;
+  --pad:clamp(1.1rem,4.5vw,5rem); --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-weight:400;line-height:1.8;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,1.2rem + 2.6vw,2.8rem)}
+p{margin:0}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:.35rem .9rem;font-size:.74rem;font-weight:600}
+
+header{position:fixed;inset-inline:0;top:0;z-index:40;padding-block:1rem;transition:background .3s,box-shadow .3s,padding .3s}
+header.on{background:rgba(246,247,252,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding-block:.6rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:var(--fd);font-weight:800;font-size:1.25rem}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:.9rem;font-weight:700}
+.nav nav{display:none;gap:1.9rem;font-size:.88rem;font-weight:500;color:#42476a}
+.nav nav a:hover{color:var(--blue)}
+.enter{display:none;background:var(--indigo);color:#fff;border-radius:10px;padding:.6rem 1.2rem;font-size:.82rem;font-weight:600}
+.burger{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.sheet{position:fixed;inset:0;background:#fff;z-index:60;display:grid;place-content:center;gap:1.2rem;text-align:center;
+  font-family:var(--fd);font-weight:700;font-size:1.3rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet button{position:absolute;top:1rem;inset-inline-end:1rem;border:1px solid var(--line);background:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff;padding-block:7rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(59,91,255,.5),transparent 68%);top:-220px;inset-inline-start:-120px}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.22),transparent 68%);bottom:-140px;inset-inline-end:-60px}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:2.2rem}
+.hero h1{font-size:clamp(2rem,1.4rem + 4.4vw,3.6rem);line-height:1.25;margin-top:1rem}
+.hero h1 b{color:var(--yellow)}
+.hero p{color:#c3c8e6;font-weight:300;max-width:38ch;margin-top:.9rem;font-size:clamp(.98rem,.95rem + .3vw,1.1rem)}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:12px;padding:.95rem 1.5rem;font-weight:700;font-size:.88rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 12px 30px rgba(59,91,255,.32)}
+.b-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div b{display:block;font-family:var(--fd);font-size:1.4rem;font-weight:800}
+.hero-stats div span{font-size:.72rem;color:#a8aed6}
+.hero-card{background:#fff;color:var(--ink);border-radius:var(--r);padding:1.2rem;box-shadow:0 30px 70px rgba(10,12,40,.35)}
+.hero-card .top{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);font-weight:600}
+.hero-card h3{font-size:1.05rem;margin-top:.5rem}
+.hero-card ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.6rem;font-size:.84rem}
+.hero-card li{display:flex;justify-content:space-between;gap:.6rem;padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+.hero-card li:last-child{border:none;padding:0}
+.hero-card li span{color:var(--muted)}
+.hero-card li b{font-weight:600}
+
+section{padding-block:clamp(2.6rem,6vw,4.6rem)}
+.sh{display:grid;gap:.6rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.sh p{color:var(--muted);max-width:46ch;font-size:.93rem;font-weight:300}
+
+/* tracks */
+.tracks{display:grid;gap:.9rem}
+.track{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.track:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(27,29,51,.09);border-color:#c9d2ff}
+.track .ic{width:40px;height:40px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:1.05rem;margin-bottom:.8rem}
+.track h3{font-size:1rem}
+.track p{color:var(--muted);font-size:.83rem;margin-top:.3rem}
+.bar{height:5px;background:var(--line);border-radius:99px;margin-top:.9rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.track .meta{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:.45rem}
+
+/* courses */
+.courses{display:grid;gap:1rem}
+.course{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
+.course .ph{aspect-ratio:16/9;overflow:hidden}
+.course .ph img{width:100%;height:100%;object-fit:cover}
+.course .bd{padding:1.1rem 1.2rem 1.3rem;display:grid;gap:.5rem;align-content:start}
+.course h3{font-size:1rem}
+.course p{color:var(--muted);font-size:.83rem}
+.course .row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.7rem;margin-top:.3rem}
+.course .row b{color:var(--ink);font-weight:700}
+.course .row a{color:var(--blue);font-weight:700}
+
+/* why */
+.why{background:#fff;border-block:1px solid var(--line)}
+.why .grid{display:grid;gap:1.2rem}
+.why .item{display:grid;grid-template-columns:auto 1fr;gap:.9rem}
+.why .n{width:32px;height:32px;border-radius:9px;background:var(--indigo);color:var(--yellow);display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:.85rem}
+.why h3{font-size:.98rem}
+.why p{color:var(--muted);font-size:.85rem;margin-top:.2rem}
+
+/* enroll */
+.enroll{background:var(--indigo);color:#fff;border-radius:24px;margin-inline:var(--pad);padding:clamp(1.5rem,4vw,2.8rem)}
+.enroll .wrap{padding:0}
+.enroll h2{color:#fff}
+.enroll .sh p{color:#b9bfdf}
+.form{display:grid;gap:.85rem;margin-top:1.4rem}
+.f{display:grid;gap:.3rem}
+.f label{font-size:.72rem;color:#a8aed6;font-weight:600;letter-spacing:.04em}
+.f input,.f select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:.85rem 1rem;
+  font-family:var(--fb);font-size:.88rem;color:#fff;width:100%;appearance:none}
+.f input::placeholder{color:#8b91bb}
+.f input:focus,.f select:focus{outline:2px solid var(--yellow);outline-offset:0}
+.two{display:grid;gap:.85rem}
+.ok{display:none;background:var(--yellow);color:var(--indigo);border-radius:11px;padding:.85rem 1rem;font-size:.85rem;font-weight:600}
+.ok.on{display:block}
+.note{font-size:.72rem;color:#8b91bb}
+
+footer{background:var(--indigo);color:#9aa1c9;padding-block:1.8rem;font-size:.78rem;margin-top:clamp(2rem,5vw,3rem)}
+.foot{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;align-items:center}
+.foot b{color:#fff;font-family:var(--fd);font-weight:700}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:640px){
+  .tracks{grid-template-columns:1fr 1fr}
+  .courses{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){
+  .nav nav,.enter{display:flex}
+  .burger{display:none}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:3rem}
+  .tracks{grid-template-columns:repeat(4,1fr)}
+  .courses{grid-template-columns:repeat(3,1fr)}
+  .why .grid{grid-template-columns:repeat(3,1fr);gap:2rem}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i>إ</i>إتقان</a>
+    <nav><a href="#tracks">المسارات</a><a href="#courses">الكورسات</a><a href="#why">ليه إتقان</a></nav>
+    <a class="enter" href="#enroll">ابدأ مجاناً</a>
+    <button class="burger" id="op" aria-label="القائمة">☰</button>
+  </div>
+</header>
+<div class="sheet" id="sh"><button id="cl" aria-label="إغلاق">✕</button><a href="#tracks">المسارات</a><a href="#courses">الكورسات</a><a href="#why">ليه إتقان</a><a href="#enroll">ابدأ</a></div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip" style="background:rgba(255,255,255,.1);color:#ffd97a">بالعربي · مشاريع حقيقية</span>
+      <h1>اتعلّم مهارة<br>وتسلّم <b>مشروع</b><br>مش بس تشاهد</h1>
+      <p>مسارات في البرمجة والتصميم والتسويق، كل درس وراه تمرين، وكل مسار بينتهي بمشروع بتراجعه مع مدرب.</p>
+      <div class="acts">
+        <a class="btn b-blue" href="#enroll">ابدأ مسارك</a>
+        <a class="btn b-ghost" href="#courses">شوف الكورسات</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>٢٤</b><span>كورس بالعربي</span></div>
+        <div><b>٦</b><span>مسارات كاملة</span></div>
+        <div><b>٤٨ ساعة</b><span>مراجعة مشاريع</span></div>
+      </div>
+    </div>
+    <div class="hero-card rv">
+      <div class="top"><span>مسارك الحالي</span><span>٦٨٪</span></div>
+      <h3>أساسيات تطوير الويب</h3>
+      <ul>
+        <li><span>HTML و CSS</span><b>مكتمل</b></li>
+        <li><span>JavaScript</span><b>١٢ / ١٨ درس</b></li>
+        <li><span>مشروع نهائي</span><b>لم يبدأ</b></li>
+      </ul>
+      <div class="bar" style="margin-top:1rem"><i style="width:68%"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="sh rv"><span class="chip">المسارات</span><h2>اختار طريقك</h2><p>كل مسار مجموعة كورسات بترتيب، وبتخلصه بمشروع واحد كبير.</p></div>
+    <div class="tracks">
+      <article class="track rv"><div class="ic">⌘</div><h3>تطوير الويب</h3><p>HTML · CSS · JS · React</p><div class="bar"><i style="width:82%"></i></div><div class="meta"><span>٥ كورسات</span><span>٤٢ ساعة</span></div></article>
+      <article class="track rv"><div class="ic">◈</div><h3>تصميم UI/UX</h3><p>Figma · أنظمة تصميم · بحث</p><div class="bar"><i style="width:64%"></i></div><div class="meta"><span>٤ كورسات</span><span>٣١ ساعة</span></div></article>
+      <article class="track rv"><div class="ic">↗</div><h3>تسويق رقمي</h3><p>محتوى · إعلانات · تحليل</p><div class="bar"><i style="width:55%"></i></div><div class="meta"><span>٣ كورسات</span><span>٢٤ ساعة</span></div></article>
+      <article class="track rv"><div class="ic">▤</div><h3>تحليل بيانات</h3><p>Excel · SQL · Python</p><div class="bar"><i style="width:47%"></i></div><div class="meta"><span>٤ كورسات</span><span>٣٦ ساعة</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="courses" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh rv"><span class="chip">الكورسات</span><h2>الأكثر اشتراكاً</h2></div>
+    <div class="courses">
+      <article class="course rv">
+        <div class="ph"><img src="../assets/img/academy-hero.jpg" alt="مكتب دراسة عليه دفتر ولابتوب"></div>
+        <div class="bd"><h3>JavaScript من الصفر</h3><p>١٨ درس · تمارين بعد كل درس</p>
+          <div class="row"><b>مجاني</b><a href="#enroll">اشترك</a></div></div>
+      </article>
+      <article class="course rv">
+        <div class="ph"><img src="../assets/img/academy-hero.jpg" alt="مساحة تعلم هادية"></div>
+        <div class="bd"><h3>Figma للمبتدئين</h3><p>١٢ درس · مشروع تطبيق كامل</p>
+          <div class="row"><b>٧٥٠ ج</b><a href="#enroll">اشترك</a></div></div>
+      </article>
+      <article class="course rv">
+        <div class="ph"><img src="../assets/img/academy-hero.jpg" alt="دفاتر ومكتب للتحليل"></div>
+        <div class="bd"><h3>SQL لتحليل البيانات</h3><p>١٤ درس · ٣٠ تمرين عملي</p>
+          <div class="row"><b>٩٠٠ ج</b><a href="#enroll">اشترك</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sh rv"><span class="chip">ليه إتقان</span><h2>التعلّم مش فيديوهات وخلاص</h2></div>
+    <div class="grid">
+      <div class="item rv"><div class="n">١</div><div><h3>تمرين بعد كل درس</h3><p>مش بتتقدم غير لما تحل، والحل بيتراجع.</p></div></div>
+      <div class="item rv"><div class="n">٢</div><div><h3>مدرب بيرد عليك</h3><p>سؤال واحد في اليوم مضمون الرد في ٢٤ ساعة.</p></div></div>
+      <div class="item rv"><div class="n">٣</div><div><h3>مشروع في الآخر</h3><p>بتسلّم مشروع كامل وتاخد ملاحظات مكتوبة عليه.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="enroll" id="enroll">
+  <div class="wrap">
+    <div class="sh rv"><span class="chip" style="background:rgba(255,255,255,.1);color:#ffd97a">ابدأ</span><h2>سجّل في أول كورس</h2><p>أول درس في أي مسار مجاني، من غير كارت.</p></div>
+    <form class="form rv" id="ef" novalidate>
+      <div class="two">
+        <div class="f"><label for="n">الاسم</label><input id="n" name="name" placeholder="اسمك" required></div>
+        <div class="f"><label for="p">الموبايل</label><input id="p" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="t">المسار</label><select id="t"><option>تطوير الويب</option><option>تصميم UI/UX</option><option>تسويق رقمي</option><option>تحليل بيانات</option></select></div>
+        <div class="f"><label for="l">مستواك</label><select id="l"><option>مبتدئ خالص</option><option>عندي أساسيات</option><option>بشتغل بالفعل</option></select></div>
+      </div>
+      <div><button class="btn b-blue" type="submit" style="width:100%">سجّل</button></div>
+      <p class="note">نموذج تجريبي في نسخة العرض — مش بيبعت بيانات حقيقية.</p>
+      <div class="ok" id="ok">تم التسجيل. هيوصلك رابط أول درس على الموبايل.</div>
+    </form>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <b>إتقان</b>
+    <span>أكاديمية أونلاين بالعربي</span>
+    <span>نموذج تصميم تجريبي · Mohamed Elbanaa</span>
+  </div>
+</footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('on',scrollY>30),{passive:true});
+const sh=document.getElementById('sh');
+document.getElementById('op').onclick=()=>sh.classList.add('on');
+document.getElementById('cl').onclick=()=>sh.classList.remove('on');
+sh.querySelectorAll('a').forEach(a=>a.onclick=()=>sh.classList.remove('on'));
+document.getElementById('ef').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.phone.value.trim()){f.reportValidity();return}
+  document.getElementById('ok').classList.add('on');
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

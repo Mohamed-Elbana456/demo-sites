@@ -271,7 +271,12 @@ document.getElementById('bf').addEventListener('submit',e=>{
   document.getElementById('ok').classList.add('on');
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3*70)+'ms';io.observe(el)});
+if('IntersectionObserver' in window){
+  document.querySelectorAll('.rv').forEach((el,i)=>{
+    el.style.transitionDelay=(i%3*70)+'ms';
+    if(el.getBoundingClientRect().top < window.innerHeight*0.95){el.classList.add('in')}else{io.observe(el)}
+  });
+}else{document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))}
 </script>
 </body>
 </html>
